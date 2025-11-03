@@ -1,0 +1,21 @@
+package com.example.banking;
+
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+public class Main {
+    public static void main(String[] args) {
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+
+        AccountService accountService = context.getBean(AccountService.class);
+
+        try {
+            // Perform a transfer
+            accountService.transferMoney("ACC001", "ACC002", 200.0);
+            System.out.println("Transfer successful!");
+        } catch (Exception e) {
+            System.out.println("Transfer failed: " + e.getMessage());
+        }
+
+        context.close();
+    }
+}
